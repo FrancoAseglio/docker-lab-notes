@@ -1,0 +1,156 @@
+{
+  "id": "lab1-commands",
+  "title": "Lab 1 · Docker commands",
+  "short": "Lab 1",
+  "description": "Networks, volumes, docker run flags, build, exec.",
+  "questions": [
+    {
+      "type": "command",
+      "difficulty": "Easy",
+      "category": "CLI Basics",
+      "source": "1-commands-lab/README.md",
+      "prompt": "`docker-lab-app` is missing from `docker ps`. Write the command that lists ALL containers, including stopped/exited ones, so you can see its status.",
+      "placeholder": "docker ...",
+      "hint": "Use the list command with the \"all\" flag (-a or --all).",
+      "acceptedAnswers": [
+        "docker ps -a",
+        "docker ps --all",
+        "docker container ls -a",
+        "docker container ls --all",
+        "docker container list -a",
+        "docker container list --all"
+      ],
+      "canonicalAnswer": "docker ps -a",
+      "explanation": "`docker ps` only shows running containers. Adding `-a` also shows `Exited` ones. In the lab the app often exits because it started before MongoDB was ready; `docker logs docker-lab-app` tells you why."
+    },
+    {
+      "type": "match",
+      "difficulty": "Easy",
+      "category": "CLI Basics",
+      "source": "1-commands-lab/cmd.md",
+      "prompt": "Match each flag from the lab’s `docker run` commands with what it does:",
+      "pairs": [
+        {
+          "left": "-d",
+          "right": "Run the container in the background (detached)"
+        },
+        {
+          "left": "--network docker-lab-network",
+          "right": "Attach the container to a user-defined network"
+        },
+        {
+          "left": "-v mongo-data:/data/db",
+          "right": "Mount a named volume at a path inside the container"
+        },
+        {
+          "left": "-e MONGO_DB=testdb",
+          "right": "Set an environment variable inside the container"
+        },
+        {
+          "left": "--restart always",
+          "right": "Restart the container automatically when it stops"
+        }
+      ],
+      "explanation": "Together these start MongoDB detached, on the shared network, with data stored in a volume. `--restart always` is only used for Mongo Express in this lab."
+    },
+    {
+      "type": "mcq",
+      "difficulty": "Easy",
+      "category": "Networking",
+      "source": "1-commands-lab/README.md",
+      "prompt": "Port 3000 is already taken on your machine, so you start the app with the command below. Which address do you open in the browser?",
+      "code": "docker run -d --name docker-lab-app \\\n  --network docker-lab-network \\\n  -p 3001:3000 docker-lab-app",
+      "options": [
+        "http://localhost:3000",
+        "http://localhost:3001",
+        "http://localhost:3001:3000",
+        "Only reachable through the container’s internal IP"
+      ],
+      "correct": 1,
+      "explanation": "`-p` is `HOST_PORT:CONTAINER_PORT`. Changing the left side (as the lab’s troubleshooting section suggests) moves the app to a free host port while it still listens on 3000 inside the container."
+    },
+    {
+      "type": "command",
+      "difficulty": "Intermediate",
+      "category": "CLI Basics",
+      "source": "4-sec-lab/README.md",
+      "prompt": "The Node image is Alpine-based and has no bash. Write the command to open an interactive `sh` shell inside the running container `docker-lab-app`.",
+      "placeholder": "docker exec ...",
+      "hint": "docker exec with interactive + TTY flags (-it), the container name, then the shell.",
+      "acceptedAnswers": [
+        "docker exec -it docker-lab-app sh",
+        "docker exec -it docker-lab-app /bin/sh",
+        "docker exec -ti docker-lab-app sh",
+        "docker exec -ti docker-lab-app /bin/sh",
+        "docker container exec -it docker-lab-app sh",
+        "docker container exec -it docker-lab-app /bin/sh"
+      ],
+      "canonicalAnswer": "docker exec -it docker-lab-app sh",
+      "explanation": "`docker exec` starts a new process inside a running container. The `node:22-alpine` image ships `sh` (BusyBox) but not `bash`, so `/bin/bash` would fail here."
+    },
+    {
+      "type": "command",
+      "difficulty": "Intermediate",
+      "category": "Dockerfile",
+      "source": "1-commands-lab/cmd.md",
+      "prompt": "Write the command from Lab 1 that builds an image tagged `docker-lab-app` from the Dockerfile in the `./app` folder.",
+      "placeholder": "docker build ...",
+      "hint": "docker build with -t for the tag; the last argument is the build context.",
+      "acceptedAnswers": [
+        "docker build -t docker-lab-app ./app",
+        "docker build --tag docker-lab-app ./app",
+        "docker build ./app -t docker-lab-app",
+        "docker build ./app --tag docker-lab-app",
+        "docker build -t docker-lab-app app",
+        "docker image build -t docker-lab-app ./app"
+      ],
+      "canonicalAnswer": "docker build -t docker-lab-app ./app",
+      "explanation": "`-t` names the image. The final `./app` is the build context sent to the daemon; Docker looks for `Dockerfile` in it by default."
+    },
+    {
+      "type": "command",
+      "difficulty": "Easy",
+      "category": "Storage & Volumes",
+      "source": "1-commands-lab/cmd.md",
+      "prompt": "Write the command that explicitly creates the named volume `mongo-data`.",
+      "placeholder": "docker volume ...",
+      "hint": "Use the `docker volume` subcommand followed by `create`.",
+      "acceptedAnswers": [
+        "docker volume create mongo-data"
+      ],
+      "canonicalAnswer": "docker volume create mongo-data",
+      "explanation": "The volume is later mounted with `-v mongo-data:/data/db`. Because it lives outside the container, `docker restart docker-lab-mongo` keeps your items."
+    },
+    {
+      "type": "mcq",
+      "difficulty": "Intermediate",
+      "category": "Storage & Volumes",
+      "source": "1-commands-lab/cmd.md",
+      "prompt": "What is the key difference between a named volume (`-v mongo-data:/data/db`) and a bind mount (`-v $(pwd)/config:/config`)?",
+      "options": [
+        "Named volumes are read-only; bind mounts are always read-write",
+        "Named volumes are managed by Docker; bind mounts map a specific path on the host",
+        "Bind mounts survive a host reboot; named volumes live in RAM",
+        "Named volumes only work on Linux hosts"
+      ],
+      "correct": 1,
+      "explanation": "Docker owns the storage of a named volume (ideal for database data). A bind mount links an exact host path, handy for sharing config files or source code with a container."
+    },
+    {
+      "type": "mcq",
+      "difficulty": "Intermediate",
+      "category": "Networking",
+      "source": "1-commands-lab/cmd.md",
+      "prompt": "The app connects to MongoDB with `MONGO_HOST=docker-lab-mongo`. Why does that name work?",
+      "code": "docker network create docker-lab-network\n# ...\n-e MONGO_HOST=docker-lab-mongo",
+      "options": [
+        "Docker edits /etc/hosts on your machine automatically",
+        "On a user-defined network, Docker’s built-in DNS resolves container names to their IPs",
+        "Container names are global across all Docker hosts",
+        "Mongo Express publishes the name to the internet"
+      ],
+      "correct": 1,
+      "explanation": "Containers on the same user-defined bridge network can reach each other by container name. The default `bridge` network does not offer this name resolution, which is why the lab creates its own network."
+    }
+  ]
+}

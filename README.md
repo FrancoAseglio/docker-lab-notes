@@ -53,11 +53,17 @@ docker compose version
 ├── 2-container-registry-lab/   # Makefile + Docker Hub workflow
 ├── 3-compose-lab/              # docker-compose.yaml + .env
 ├── 4-sec-lab/                  # Compose + security hardening
+├── quiz/                       # Repo based interactive quiz
 ├── LICENSE
 └── README.md
 ```
 
 Inside each lab, `app/` holds the Node.js source and the `Dockerfile`.
+
+## The Quiz application
+An interactive quiz for the labs in this repo: true/false, multiple choice, matching, and typing
+real commands. Plain HTML, CSS and JavaScript. **No build step, no npm install.**
+For more info check [`quiz`](quiz/README.md)
 
 ## License
 

@@ -1,0 +1,10 @@
+{
+  "modules": [
+    "00-concepts.json",
+    "01-lab1-commands.json",
+    "02-dockerfile.json",
+    "03-lab2-registry.json",
+    "04-lab3-compose.json",
+    "05-lab4-security.json"
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "id": "lab2-registry",
+  "title": "Lab 2 · Container registry",
+  "short": "Lab 2",
+  "description": "Tagging, pushing to Docker Hub, Makefile targets.",
+  "questions": [
+    {
+      "type": "command",
+      "difficulty": "Intermediate",
+      "category": "Registry",
+      "source": "2-container-registry-lab/Makefile",
+      "prompt": "Write the command that gives the local image `docker-lab-app:local` a second name, `alice/docker-lab-app:v1`, ready for Docker Hub.",
+      "placeholder": "docker tag ...",
+      "hint": "docker tag SOURCE_IMAGE TARGET_IMAGE",
+      "acceptedAnswers": [
+        "docker tag docker-lab-app:local alice/docker-lab-app:v1",
+        "docker image tag docker-lab-app:local alice/docker-lab-app:v1"
+      ],
+      "canonicalAnswer": "docker tag docker-lab-app:local alice/docker-lab-app:v1",
+      "explanation": "`docker tag` does not copy the image; it adds another name pointing to the same image. The `username/` prefix is what tells Docker which Docker Hub account the image belongs to."
+    },
+    {
+      "type": "command",
+      "difficulty": "Intermediate",
+      "category": "Registry",
+      "source": "2-container-registry-lab/Makefile",
+      "prompt": "Write the command that uploads the image `alice/docker-lab-app:v1` to Docker Hub.",
+      "placeholder": "docker ...",
+      "acceptedAnswers": [
+        "docker push alice/docker-lab-app:v1",
+        "docker image push alice/docker-lab-app:v1"
+      ],
+      "canonicalAnswer": "docker push alice/docker-lab-app:v1",
+      "explanation": "`docker push` uploads the layers of the tagged image to the registry. You must be logged in first (`docker login`)."
+    },
+    {
+      "type": "mcq",
+      "difficulty": "Intermediate",
+      "category": "Registry",
+      "source": "2-container-registry-lab/README.md",
+      "prompt": "`make docker-push` fails with `unauthorized` / `access denied`. What do you check?",
+      "options": [
+        "Run `docker login`, and set DOCKER_USER in the Makefile to your own Docker Hub username",
+        "Run `make clean` to delete the remote repository first",
+        "Change the left side of `-p` to a free port",
+        "Restart MongoDB"
+      ],
+      "correct": 0,
+      "explanation": "The push needs an authenticated session and an image name under your own namespace (`<user>/docker-lab-app:<tag>`). The default `DOCKER_USER` belongs to the repo author."
+    },
+    {
+      "type": "mcq",
+      "difficulty": "Intermediate",
+      "category": "Registry",
+      "source": "2-container-registry-lab/README.md",
+      "prompt": "After you push an image and later run `make clean`, what is still left?",
+      "options": [
+        "Local containers",
+        "Local images",
+        "The repository on Docker Hub",
+        "The `docker-lab-network` network"
+      ],
+      "correct": 2,
+      "explanation": "`make clean` removes local containers, images, volumes, and the network. It never touches the remote repository; delete that manually on hub.docker.com."
+    },
+    {
+      "type": "tf",
+      "difficulty": "Easy",
+      "category": "Registry",
+      "source": "2-container-registry-lab/README.md",
+      "prompt": "`make all` works without a Docker Hub account, because it only builds and runs locally.",
+      "correct": false,
+      "explanation": "`make all` runs `docker-build`, `docker-push` and `docker-run`, so the push step needs an account and `docker login`. Without one, run `make docker-build docker-run`."
+    }
+  ]
+}
