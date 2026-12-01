@@ -8,6 +8,16 @@ This lab features:
 
 Everything is run by hand with plain `docker` commands: no Compose, no Makefile.
 
+## 🎯 What you'll learn
+
+- An **image** is the packaged template; a **container** is a running instance of it.
+- Containers on the same user-defined network can find each other by container name.
+- Published ports let your computer reach a service inside a container.
+- Named volumes keep database files when a container is restarted or replaced.
+
+You do not need to understand the app's JavaScript to do this lab. The [command guide](cmd.md)
+explains the Docker flags as you encounter them.
+
 ---
 
 ## 🛠️ Project Structure
@@ -16,37 +26,42 @@ Everything is run by hand with plain `docker` commands: no Compose, no Makefile.
 .
 ├── app/
 │    ├── config/             # DB connection and Swagger config
-│    │     ├── db.js         
-│    │     └── swagger.js    
+│    │     ├── db.js
+│    │     └── swagger.js
 │    ├── models/             # Mongoose Schema
-│    │     └── Item.js       
+│    │     └── Item.js
 │    ├── public/             # Frontend Assets
 │    │     ├── index.html
 │    │     ├── scripts.js
 │    │     └── style.css
 │    ├── routes/             # API routing
-│    │     └── itemRoutes.js   
+│    │     └── itemRoutes.js
 │    ├── Dockerfile          # Node.js container setup configuration
-│    ├── package.json        # Node dependencies 
+│    ├── package.json        # Node dependencies
 │    └── server.js           # Main Express application entry point
-│   
-└── cmd.md                   # Docker commands 
+│
+└── cmd.md                   # Docker commands
 ```
 
 ---
 
 ## 🚀 Running the Lab
 
-Open [`cmd.md`](cmd.md) and run the commands from the `1-commands-lab/` folder, in order:
+Open [`cmd.md`](cmd.md) and run the commands from the `1-commands-lab/` folder, in order.
+Pause after each section and check what Docker created before moving on:
 
-1. **SET-UP**: create the network and the volume
+1. **SET-UP**: create the network and volumes
 2. **BUILD & RUN**: start MongoDB, build and start the app, start Mongo Express
-3. **CLEAN-UP**: stop and remove everything
+3. **CLEAN-UP**: stop and remove the lab resources
 
 Then open:
 
 - App: http://localhost:3000
 - Mongo Express: http://localhost:8081 (`admin` / `admin`)
+
+The app and MongoDB containers talk over the Docker network using the name
+`docker-lab-mongo`. Your browser is outside that network, so it reaches the app through the
+published host port at `localhost:3000`.
 
 ---
 
@@ -88,3 +103,10 @@ Then open:
   (or the Docker service) and try again.
 - **Windows:** the commands in `cmd.md` use `\` line breaks, which only work in bash.
   Use Git Bash or WSL, or join each command into one line (remove the `\` and the line breaks).
+
+## 🧹 Before cleaning up
+
+The cleanup commands remove containers, images, network, and both named volumes.
+Removing `mongo-data` permanently deletes the items stored in the database.
+Keep the volume if you want to preserve your data;
+remove it only when you are ready to start fresh.

@@ -1,20 +1,13 @@
 # 🧠 Docker Lab Quiz
 
-An interactive quiz for the labs in this repo: true/false, multiple choice, matching, and typing
-real commands. Plain HTML, CSS and JavaScript. **No build step, no npm install.**
+An interactive quiz for the labs in this repo: true/false, multiple choice, matching, CLI commands,
+and full Dockerfile/Compose authoring. Plain HTML, CSS and JavaScript. **No build step, no npm install.**
 
 ## Run it
 
-The questions are JSON files loaded with `fetch()`, and browsers block that on pages opened
-straight from disk (`file://`). So serve the folder:
-
-```bash
-cd quiz
-python3 -m http.server 8000      # then open http://localhost:8000
-```
-
-Any static server works (VS Code *Live Server*, `npx serve`, …). It also works unchanged on
-**GitHub Pages** (Settings → Pages → `main` branch, `/` root →
+Open [`index.html`](index.html) directly in a browser. The quiz and its question data use
+classic JavaScript files, so no Python server, build step, or npm install is needed. It also
+works unchanged on **GitHub Pages** (Settings → Pages → `main` branch, `/` root →
 `https://<user>.github.io/docker-lab-notes/quiz/`).
 
 An internet connection is only needed for the two Google Fonts; without it the page falls back
@@ -34,12 +27,12 @@ quiz/
 │   ├── window.css             # the "terminal window" card
 │   ├── components.css         # buttons, tags, alerts
 │   ├── start.css              # start screen + topic picker
+│   ├── study.css              # searchable question index + answer reveals
 │   ├── question.css           # progress, prompt, hint, feedback, footer
-│   ├── answers.css            # choices, matching, CLI input
+│   ├── answers.css            # choices, matching, CLI and artifact inputs
 │   └── results.css            # results dashboard + review list
 └── js/
     ├── main.js                # entry point
-    ├── file-check.js          # explains the "use a server" requirement when opened from disk
     ├── events.js              # wires buttons to handlers
     ├── keyboard.js            # 1-4 / Enter shortcuts
     ├── config.js              # repo owner/name/branch, constants
@@ -47,7 +40,7 @@ quiz/
     ├── dom.js                 # element references
     ├── utils.js               # small helpers
     ├── data/
-    │   ├── loader.js          # fetches index.json + module files
+    │   ├── loader.js          # builds modules from bundled question data
     │   ├── build.js           # assigns ids, defaults, drops invalid questions
     │   └── validate.js        # per-type validation rules
     ├── screens/
@@ -55,6 +48,7 @@ quiz/
     │   ├── quiz.js            # question flow
     │   ├── feedback.js        # buttons + explanation box
     │   ├── results.js         # score, breakdown, review
+    │   ├── study.js           # searchable index built from question data
     │   └── header.js          # score badge, Instant Check toggle
     ├── answers/
     │   ├── index.js           # type → renderer
@@ -62,53 +56,70 @@ quiz/
     │   ├── multiple-choice.js
     │   ├── match.js
     │   ├── command.js
+    │   ├── artifact.js
     │   ├── shared.js
     │   └── format.js
-    └── questions/             # ← the content (JSON)
-        ├── index.json         # list of module files, in display order
-        ├── 00-concepts.json
-        ├── 01-lab1-commands.json
-        ├── 02-dockerfile.json
-        ├── 03-lab2-registry.json
-        ├── 04-lab3-compose.json
-        ├── 05-lab4-security.json
-        └── _template.json     # copy this to start a new module
+    └── questions/             # ← question data as classic JavaScript
+        ├── 00-concepts.js
+        ├── 01-lab1-commands.js
+        ├── 02-dockerfile.js
+        ├── 03-lab2-registry.js
+        ├── 04-lab3-compose.js
+        ├── 05-lab4-security.js
+        └── _template.js       # copy this to start a new module
 ```
 
 ## Add or enrich questions
 
-**A new question in an existing module:** add an object to the `questions` array of the matching
-JSON file. Ids are assigned automatically. See [`js/questions/_template.json`](js/questions/_template.json)
-for all four types.
+**A new question in an existing module:** add an object to the module's `questions` array.
+Ids are assigned automatically. See [`js/questions/_template.js`](js/questions/_template.js)
+for all five types.
 
 **A new module (e.g. Lab 5):**
 
-1. Copy `js/questions/_template.json` to `js/questions/06-lab5-something.json` and fill it in.
-2. Add `"06-lab5-something.json"` to `js/questions/index.json`.
+1. Copy `js/questions/_template.js` to `js/questions/06-lab5-something.js` and fill it in.
+2. Add a `<script src="js/questions/06-lab5-something.js"></script>` to `index.html` after the
+   existing question scripts and before `js/main.js`.
 
-No HTML or JS changes are needed. It shows up on the start screen as a selectable topic.
+The module shows up on the start screen as a selectable topic.
+
+## Study mode
+
+Choose **Browse Question Index** from the start screen to search all loaded questions and filter
+by module or knowledge type. Answers and explanations are collapsed until opened. Full-artifact
+entries also show their rubric and model solution. The index reads the same bundled question data
+as the quiz, so answer content is maintained in one place.
 
 ### Question fields
 
 | Field | Types | Notes |
 |---|---|---|
-| `type` | all | `tf`, `mcq`, `match`, `command` |
+| `type` | all | `tf`, `mcq`, `match`, `command`, `artifact` |
 | `difficulty` | all | `Easy`, `Intermediate`, `Advanced` |
+| `assessmentArea` | all | `fundamentals`, `artifact-application`, or `repo-recall`; powers the knowledge-type score breakdown |
 | `prompt`, `explanation` | all | Required |
 | `category` | all | Optional. Groups the results breakdown; defaults to the module's `short` name |
 | `source` | all | Optional. Repo-relative path of the file the question is based on; becomes a GitHub link in the review |
-| `code` | all | Optional code block under the prompt |
+| `code` | all | Optional command or artifact snippet shown under the prompt |
 | `hint` | all | Optional, shown behind a button |
 | `correct` | `tf`, `mcq` | `true`/`false`, or the 0-based option index |
 | `options` | `mcq` | 2–9 strings |
 | `pairs` | `match` | 2–6 `{ "left", "right" }` objects; the right side is shuffled automatically |
 | `acceptedAnswers`, `canonicalAnswer` | `command` | Every accepted spelling; the canonical one is shown as the expected answer and must be in the list |
+| `checks`, `canonicalAnswer` | `artifact` | 3–12 `{ "label", "pattern" }` rubric checks and a complete model artifact; patterns are tested case-insensitively across lines |
 
 ### Data errors
 
-A malformed question (wrong `correct` index, missing `explanation`, …) or a module file that
-fails to load is skipped, and the start screen shows an amber banner listing what to fix. One
-typo never breaks the quiz. Invalid JSON syntax (a missing comma) makes that whole file fail to load.
+A malformed question (wrong `correct` index, missing `explanation`, …) is skipped, and the start
+screen shows an amber banner listing what to fix. A syntax error in a question script is reported
+in the browser console; fix it there before refreshing the page.
+
+Use `fundamentals` for transferable Docker knowledge, `artifact-application` for interpreting or
+applying a Dockerfile/Compose/other configuration artifact, and `repo-recall` for this repository's
+specific names, settings, or procedures. Results show separate scores for each area, as well as the
+existing breakdown by lab topic. Full-artifact questions also show per-exercise rubric progress;
+all checks must pass for the question to count as correct. These checks are pattern-based, not a
+Docker/YAML parser, so the model solution is provided for comparing valid alternative syntax.
 
 ## Writing good questions for this repo
 

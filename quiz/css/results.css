@@ -23,6 +23,7 @@
 .breakdown-card__row { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.5rem; font: 0.75rem var(--font-mono); }
 .breakdown-card__row span:last-child { color: var(--muted); }
 .breakdown-card__name { font-weight: 600; }
+.breakdown-card__description { margin: 0 0 0.625rem; color: var(--muted); font-size: 0.75rem; line-height: 1.5; }
 .bar { height: 0.375rem; border-radius: 999px; background: var(--surface); overflow: hidden; }
 .bar__fill { height: 100%; border-radius: 999px; background: var(--docker); }
 .bar__fill--green { background: var(--green); }
@@ -40,6 +41,7 @@
 .review-item__status { padding: 0.125rem 0.5rem; border-radius: 4px; font: 700 0.75rem var(--font-mono); background: var(--tint-red); color: var(--red); }
 .is-pass .review-item__status { background: var(--tint-green); color: var(--green); }
 .review-item__category { font: 0.75rem var(--font-mono); color: var(--accent); }
+.review-item__assessment { font: 0.7rem var(--font-mono); color: var(--muted); }
 .review-item__source { font: 0.75rem var(--font-mono); color: var(--muted); text-decoration: none; }
 a.review-item__source:hover { color: var(--accent); text-decoration: underline; }
 .review-item__prompt { margin-bottom: 0.75rem; font-size: 0.875rem; font-weight: 500; color: #fff; }
@@ -48,6 +50,14 @@ a.review-item__source:hover { color: var(--accent); text-decoration: underline; 
 .review-item__answers span { opacity: 0.75; }
 .answer--yours { background: var(--tint-red); color: var(--red); }
 .answer--correct { background: var(--tint-green); color: var(--green); }
+.answer--artifact { display: grid; gap: 0.625rem; }
+.answer--artifact pre {
+  max-height: 24rem; overflow: auto; margin: 0; padding: 0.75rem;
+  border-radius: 4px; background: color-mix(in srgb, var(--bg) 70%, transparent);
+  color: var(--text); white-space: pre-wrap; overflow-wrap: anywhere;
+}
+.answer--artifact .artifact-rubric { font-family: var(--font-sans); }
+.answer--artifact .artifact-rubric__item { font-size: 0.6875rem; }
 .review-item__explanation { font-size: 0.75rem; line-height: 1.6; color: var(--muted); }
 
 @media (min-width: 640px) {

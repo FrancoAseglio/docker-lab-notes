@@ -40,7 +40,11 @@ the previous labs, while demonstrating practical container security defaults.
 
 ## ⚙️ Before you start
 
-Edit [`.env`](.env) and replace the `change-me-*` passwords with your own.
+Edit [`.env`](.env) and replace every demo password before starting the lab:
+`MONGO_APP_PASSWORD`, `MONGO_ROOT_PASSWORD`, and `ME_CONFIG_BASICAUTH_PASSWORD`.
+The Mongo Express login is also `admin` by default; change its username too if you like.
+The `.env` file is tracked with demo values, so do not commit any real or personal credentials.
+These are local learning credentials, not production secret-management guidance.
 
 ## 🚀 Running the Lab
 
@@ -73,10 +77,12 @@ Now check the security controls:
    You get an error saying the command requires authentication.
 6. The app user can read the data. Use the `MONGO_APP_PASSWORD` from your `.env`:
    ```bash
-   docker compose exec mongodb mongosh testdb --quiet -u appuser -p <MONGO_APP_PASSWORD> \
-     --authenticationDatabase testdb --eval "db.items.find().toArray()"
+   docker compose exec mongodb mongosh testdb --quiet -u appuser \
+     --authenticationDatabase testdb --password \
+     --eval "db.items.find().toArray()"
    ```
-   This prints your items. (On Windows PowerShell, put it on one line without the `\`.)
+   When prompted, enter the value of `MONGO_APP_PASSWORD` from `.env`. This avoids putting
+   the password directly in the command. (On Windows PowerShell, put the command on one line.)
 
 ## 🧹 Clean up
 

@@ -15,12 +15,15 @@ Notes from my own learning path. Not perfect, but hopefully useful. Issues and P
 | 3 | [`3-compose-lab`](3-compose-lab/) | Multi-container setup with Docker Compose and `.env` | `docker compose up -d` |
 | 4 | [`4-sec-lab`](4-sec-lab/) | Non-root user, MongoDB auth, least-privilege DB user | `docker compose up -d` |
 
-Suggested order: 1 → 2 → 3 → 4. Each lab folder has its own README, with steps to
-**verify it works** and an **if something goes wrong** section.
+Suggested order: 1 → 2 → 3 → 4. Lab 2's Docker Hub push is optional;
+you can build and run locally without an account.
+Each lab folder has its own README, with steps to **verify it works**
+and an **if something goes wrong** section.
 
 ## Prerequisites
 
 - [Docker](https://docs.docker.com/get-docker/) (with the Compose plugin)
+- A terminal and basic command-line comfort (running commands in a folder and reading their output)
 - `make` (lab 2 only; on Windows use WSL or Git Bash)
 - A Docker Hub account (lab 2 only, if you want to push)
 
@@ -31,14 +34,25 @@ docker --version
 docker compose version
 ```
 
+## How to work through the labs
+
+You do not need to know Node.js or MongoDB: the app is provided so you can focus on Docker.
+Start with Lab 1, run one section at a time, and check the verification steps before cleaning up.
+As you go, notice which resources belong to Docker (images, containers, networks, and volumes)
+and which ports let your computer reach a container. The [quiz](quiz/) is there to review those
+ideas after trying the labs.
+
 ## Things to know before you start
 
 - **Run one lab at a time.** All labs use the same ports (`3000`, `8081`, `27017`)
   and the same container names. Clean up a lab before starting the next one.
 - **Lab 2 pushes to Docker Hub.** In the [`Makefile`](2-container-registry-lab/Makefile),
-  change `DOCKER_USER` to your own username and run `docker login` first.
-- **Lab 4: change the passwords.** Edit the `change-me-*` values in
-  [`4-sec-lab/.env`](4-sec-lab/.env) before running.
+  change `DOCKER_USER` to your own username and run `docker login` first. The push is optional;
+  `make docker-build docker-run` stays local.
+- **Lab 4: change all demo passwords.** Edit the `change-me-*` values and the Mongo Express
+  `ME_CONFIG_BASICAUTH_PASSWORD` value in [`4-sec-lab/.env`](4-sec-lab/.env) before running.
+- The lab `.env` files are tracked demo files. If you replace demo values for local practice,
+  do not commit any real or personal credentials.
 - **Credentials here are for local learning only.** Don't reuse them anywhere real.
 - Every lab contains its own copy of the `app/` folder, so each one works on its own.
 - **Windows:** labs 3 and 4 (Compose) work as they are. The commands in lab 1 use bash

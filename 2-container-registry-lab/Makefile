@@ -48,7 +48,7 @@ docker-run: ## Run the application with MongoDB and Mongo Express
 
 all: docker-build docker-push docker-run ## Build, push, and run
 
-clean: ## Stop containers, remove images, and delete the remote repository
+clean: ## Stop containers and remove local images, volumes, and network
 	@echo "Container removal..."
 	-@docker rm -f docker-lab-app docker-lab-mongo docker-lab-mongo-express
 	

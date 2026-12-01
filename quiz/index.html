@@ -51,8 +51,8 @@
           <div class="cmd-chip">$ docker run --rm -it knowledge-check:latest</div>
           <h1 class="start__title">Docker Fundamentals &amp; Lab Assessment</h1>
           <p class="start__lead">
-            Test your practical understanding of containerization based on the hands-on labs in this repo:
-            plain commands, registry workflow, Docker Compose, and security hardening.
+            Test your practical understanding of containerization based on the labs in this repo:<br>
+            plain commands, registry workflow, compose, security hardening, and full authoring.
           </p>
 
           <div class="format-grid">
@@ -76,9 +76,14 @@
               <div class="format-card__name">Command Prompt</div>
               <div class="format-card__desc">Type real Docker commands</div>
             </div>
+            <div class="format-card">
+              <div class="format-card__tag format-card__tag--teal">05 / FULL ARTIFACT</div>
+              <div class="format-card__name">Dockerfile &amp; Compose</div>
+              <div class="format-card__desc">Write complete files against a rubric</div>
+            </div>
           </div>
 
-          <!-- Topic picker: filled by js/screens/start.js from js/questions/*.json -->
+          <!-- Topic picker: filled by js/screens/start.js from the bundled question scripts. -->
           <div class="picker">
             <div class="picker__head">
               <div id="syllabusTitle" class="picker__title">Syllabus Coverage</div>
@@ -101,8 +106,47 @@
               <span id="startQuizBtnLabel">Start Lab Assessment</span>
               <span aria-hidden="true">→</span>
             </button>
-            <div class="start__tip">Tip: keyboard shortcuts <kbd>1-4</kbd> &amp; <kbd>Enter</kbd></div>
+            <button id="openStudyBtn" type="button" class="btn btn--ghost btn--lg">Browse Question Index</button>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Study mode: a searchable question index with answers revealed on demand. -->
+    <section id="studyScreen" class="hidden animate-in">
+      <div class="window">
+        <div class="window__bar">
+          <div class="window__left">
+            <span class="dot dot--red"></span><span class="dot dot--yellow"></span><span class="dot dot--green"></span>
+            <span class="window__title">question-index.md</span>
+          </div>
+          <span class="window__meta">study mode</span>
+        </div>
+        <div class="window__body">
+          <div class="study__heading">
+            <div>
+              <h1 class="start__title">Question Index &amp; Study Mode</h1>
+              <p class="start__lead">Browse questions by topic or knowledge type. Answers and explanations stay hidden until you open them.</p>
+            </div>
+            <button id="studyBackBtn" type="button" class="btn btn--ghost">← Back to Quiz</button>
+          </div>
+          <div class="study__filters">
+            <label class="study__filter">
+              <span>Search questions and answers</span>
+              <input id="studySearch" type="search" placeholder="Search Docker concepts, commands, artifacts…" autocomplete="off">
+            </label>
+            <label class="study__filter">
+              <span>Module</span>
+              <select id="studyModuleFilter"></select>
+            </label>
+            <label class="study__filter">
+              <span>Knowledge type</span>
+              <select id="studyAreaFilter"></select>
+            </label>
+          </div>
+          <p id="studyResultCount" class="study__count" aria-live="polite"></p>
+          <p id="studyEmptyState" class="study__empty hidden">No questions match those filters.</p>
+          <div id="studyList" class="study__list"></div>
         </div>
       </div>
     </section>
@@ -118,6 +162,7 @@
           </div>
           <div class="quiz-meta__group">
             <span id="questionCategory" class="tag"></span>
+            <span id="questionAssessmentBadge" class="tag tag--assessment"></span>
             <span id="questionTypeBadge" class="tag tag--type"></span>
           </div>
         </div>
@@ -199,6 +244,16 @@
           </div>
 
           <div class="results__section">
+            <h3 class="results__label">Performance by Knowledge Type</h3>
+            <div id="assessmentBreakdownGrid" class="breakdown-grid"></div>
+          </div>
+
+          <div id="artifactAuthoringSection" class="results__section hidden">
+            <h3 class="results__label">Full-Artifact Authoring</h3>
+            <div id="artifactAuthoringGrid" class="breakdown-grid"></div>
+          </div>
+
+          <div class="results__section">
             <h3 class="results__label">Performance by Lab Topic</h3>
             <div id="categoryBreakdownGrid" class="breakdown-grid"></div>
           </div>
@@ -226,7 +281,35 @@
     Based on <a href="https://github.com/FrancoAseglio/docker-lab-notes" target="_blank" rel="noopener">FrancoAseglio/docker-lab-notes</a> • Built for hands-on Docker learners
   </footer>
 
-  <script src="js/file-check.js"></script>
-  <script type="module" src="js/main.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/dom.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/data/validate.js"></script>
+  <script src="js/data/build.js"></script>
+  <script src="js/data/loader.js"></script>
+  <script src="js/answers/format.js"></script>
+  <script src="js/answers/shared.js"></script>
+  <script src="js/answers/true-false.js"></script>
+  <script src="js/answers/multiple-choice.js"></script>
+  <script src="js/answers/match.js"></script>
+  <script src="js/answers/command.js"></script>
+  <script src="js/answers/artifact.js"></script>
+  <script src="js/answers/index.js"></script>
+  <script src="js/screens/header.js"></script>
+  <script src="js/screens/feedback.js"></script>
+  <script src="js/screens/results.js"></script>
+  <script src="js/screens/start.js"></script>
+  <script src="js/screens/study.js"></script>
+  <script src="js/screens/quiz.js"></script>
+  <script src="js/keyboard.js"></script>
+  <script src="js/events.js"></script>
+  <script src="js/questions/00-concepts.js"></script>
+  <script src="js/questions/01-lab1-commands.js"></script>
+  <script src="js/questions/02-dockerfile.js"></script>
+  <script src="js/questions/03-lab2-registry.js"></script>
+  <script src="js/questions/04-lab3-compose.js"></script>
+  <script src="js/questions/05-lab4-security.js"></script>
+  <script src="js/main.js"></script>
 </body>
 </html>

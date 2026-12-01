@@ -1,67 +1,86 @@
-// One place for every element the scripts touch. Modules run after the HTML is parsed.
-const $ = (id) => document.getElementById(id);
+(function (Quiz) {
+  // One place for every element the scripts touch. Scripts run after the HTML is parsed.
+  const $ = (id) => document.getElementById(id);
 
-export const els = {
-  // header
-  repoBadge: $('repoBadge'),
-  instantFeedbackBtn: $('instantFeedbackBtn'),
-  feedbackDot: $('feedbackDot'),
-  feedbackLabel: $('feedbackLabel'),
-  headerScoreBadge: $('headerScoreBadge'),
-  liveScoreText: $('liveScoreText'),
+  const els = {
+    // header
+    repoBadge: $('repoBadge'),
+    instantFeedbackBtn: $('instantFeedbackBtn'),
+    feedbackDot: $('feedbackDot'),
+    feedbackLabel: $('feedbackLabel'),
+    headerScoreBadge: $('headerScoreBadge'),
+    liveScoreText: $('liveScoreText'),
 
-  // screens
-  startScreen: $('startScreen'),
-  quizScreen: $('quizScreen'),
-  resultsScreen: $('resultsScreen'),
+    // screens
+    startScreen: $('startScreen'),
+    studyScreen: $('studyScreen'),
+    quizScreen: $('quizScreen'),
+    resultsScreen: $('resultsScreen'),
 
-  // start screen
-  syllabusTitle: $('syllabusTitle'),
-  moduleList: $('moduleList'),
-  selectAllBtn: $('selectAllBtn'),
-  selectNoneBtn: $('selectNoneBtn'),
-  problemsBanner: $('problemsBanner'),
-  problemsList: $('problemsList'),
-  loadError: $('loadError'),
-  startQuizBtn: $('startQuizBtn'),
-  startQuizBtnLabel: $('startQuizBtnLabel'),
+    // start screen
+    syllabusTitle: $('syllabusTitle'),
+    moduleList: $('moduleList'),
+    selectAllBtn: $('selectAllBtn'),
+    selectNoneBtn: $('selectNoneBtn'),
+    problemsBanner: $('problemsBanner'),
+    problemsList: $('problemsList'),
+    loadError: $('loadError'),
+    startQuizBtn: $('startQuizBtn'),
+    startQuizBtnLabel: $('startQuizBtnLabel'),
+    openStudyBtn: $('openStudyBtn'),
 
-  // question screen
-  questionCounter: $('questionCounter'),
-  questionDifficulty: $('questionDifficulty'),
-  questionCategory: $('questionCategory'),
-  questionTypeBadge: $('questionTypeBadge'),
-  progressBar: $('progressBar'),
-  questionCard: $('questionCard'),
-  terminalTabTitle: $('terminalTabTitle'),
-  hintToggleBtn: $('hintToggleBtn'),
-  questionPrompt: $('questionPrompt'),
-  codeContextBlock: $('codeContextBlock'),
-  codeContextContent: $('codeContextContent'),
-  hintBanner: $('hintBanner'),
-  hintText: $('hintText'),
-  answerContainer: $('answerContainer'),
-  feedbackBox: $('feedbackBox'),
-  feedbackIcon: $('feedbackIcon'),
-  feedbackTitle: $('feedbackTitle'),
-  feedbackExplanation: $('feedbackExplanation'),
-  correctAnswerReveal: $('correctAnswerReveal'),
-  prevBtn: $('prevBtn'),
-  checkAnswerBtn: $('checkAnswerBtn'),
-  nextBtn: $('nextBtn'),
-  nextBtnText: $('nextBtnText'),
+    // study screen
+    studyBackBtn: $('studyBackBtn'),
+    studySearch: $('studySearch'),
+    studyModuleFilter: $('studyModuleFilter'),
+    studyAreaFilter: $('studyAreaFilter'),
+    studyResultCount: $('studyResultCount'),
+    studyEmptyState: $('studyEmptyState'),
+    studyList: $('studyList'),
 
-  // results screen
-  rankBadge: $('rankBadge'),
-  resultSummaryText: $('resultSummaryText'),
-  finalPercent: $('finalPercent'),
-  finalFraction: $('finalFraction'),
-  categoryBreakdownGrid: $('categoryBreakdownGrid'),
-  retakeAllBtn: $('retakeAllBtn'),
-  menuBtn: $('menuBtn'),
-  retryMissedBtn: $('retryMissedBtn'),
-  missedCountBadge: $('missedCountBadge'),
-  reviewSectionTitle: $('reviewSectionTitle'),
-  toggleReviewFilterBtn: $('toggleReviewFilterBtn'),
-  reviewList: $('reviewList')
-};
+    // question screen
+    questionCounter: $('questionCounter'),
+    questionDifficulty: $('questionDifficulty'),
+    questionCategory: $('questionCategory'),
+    questionAssessmentBadge: $('questionAssessmentBadge'),
+    questionTypeBadge: $('questionTypeBadge'),
+    progressBar: $('progressBar'),
+    questionCard: $('questionCard'),
+    terminalTabTitle: $('terminalTabTitle'),
+    hintToggleBtn: $('hintToggleBtn'),
+    questionPrompt: $('questionPrompt'),
+    codeContextBlock: $('codeContextBlock'),
+    codeContextContent: $('codeContextContent'),
+    hintBanner: $('hintBanner'),
+    hintText: $('hintText'),
+    answerContainer: $('answerContainer'),
+    feedbackBox: $('feedbackBox'),
+    feedbackIcon: $('feedbackIcon'),
+    feedbackTitle: $('feedbackTitle'),
+    feedbackExplanation: $('feedbackExplanation'),
+    correctAnswerReveal: $('correctAnswerReveal'),
+    prevBtn: $('prevBtn'),
+    checkAnswerBtn: $('checkAnswerBtn'),
+    nextBtn: $('nextBtn'),
+    nextBtnText: $('nextBtnText'),
+
+    // results screen
+    rankBadge: $('rankBadge'),
+    resultSummaryText: $('resultSummaryText'),
+    finalPercent: $('finalPercent'),
+    finalFraction: $('finalFraction'),
+    assessmentBreakdownGrid: $('assessmentBreakdownGrid'),
+    artifactAuthoringSection: $('artifactAuthoringSection'),
+    artifactAuthoringGrid: $('artifactAuthoringGrid'),
+    categoryBreakdownGrid: $('categoryBreakdownGrid'),
+    retakeAllBtn: $('retakeAllBtn'),
+    menuBtn: $('menuBtn'),
+    retryMissedBtn: $('retryMissedBtn'),
+    missedCountBadge: $('missedCountBadge'),
+    reviewSectionTitle: $('reviewSectionTitle'),
+    toggleReviewFilterBtn: $('toggleReviewFilterBtn'),
+    reviewList: $('reviewList')
+  };
+
+  Object.assign(Quiz, { els });
+})(window.Quiz = window.Quiz || {});

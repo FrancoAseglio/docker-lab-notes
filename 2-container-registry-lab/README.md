@@ -35,23 +35,30 @@ The application source and Dockerfile are included in the `app/` directory.
 
 ## 🚀 Usage
 
-Build the application image:
+### Build and run locally
+
+Build the application image locally.
+The `docker-build` Make target runs `docker build -t docker-lab-app:local ./app`: it packages the app and gives the image the local tag `docker-lab-app:local`.
 
 ```bash
 make docker-build
 ```
 
-Tag and push the image to Docker Hub (first change `DOCKER_USER` in the `Makefile` to your own
-username and run `docker login`):
-
-```bash
-make docker-push
-```
-
-Start the application stack:
+Then start the stack using that local image:
 
 ```bash
 make docker-run
+```
+
+### Optional: publish to Docker Hub
+
+Pushing is an optional registry exercise.
+It uploads a copy of the app image to Docker Hub, where it can be pulled from another machine.
+First change `DOCKER_USER` in the `Makefile` to your own username
+and run `docker login`:
+
+```bash
+make docker-push
 ```
 
 The services are available at:
@@ -61,14 +68,14 @@ The services are available at:
 
 The Mongo Express credentials are `admin` / `admin`.
 
-Run the complete build, push, and start workflow with:
+Run the complete build, push, and start workflow with (this requires a Docker Hub account):
 
 ```bash
 make all
 ```
 
-> `make all` includes the push, so it needs a Docker Hub account and `docker login`.
-> Without one, run `make docker-build docker-run` instead.
+`make clean` also removes the `mongo-data` volume, which permanently deletes the items saved
+in the lab database. Keep the volume if you want to preserve that data.
 
 Remove the containers and local Docker resources with:
 

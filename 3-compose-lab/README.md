@@ -30,7 +30,7 @@ This lab features:
 └── docker-compose.yaml      # Multi-container orchestration specification
 ```
 
-The `.env` file only holds local demo values, so it is safe to commit here.
+The checked-in `.env` file contains demo values so the lab works out of the box. Treat them as public examples: do not put real passwords or production secrets in a committed `.env` file.
 
 ## 🚀 Running the Lab
 
@@ -39,6 +39,26 @@ To build and start all containers in the background, run:
 ```bash
 docker compose up -d
 ```
+
+### How to read the Compose file
+
+Open [`docker-compose.yaml`](docker-compose.yaml) while the lab is running:
+
+- Each entry under `services` describes a service (`app`, `mongodb`, or `mongo-express`), which
+  Compose runs as a container in this lab.
+- `build` tells Compose to build the app image from `./app`; `image` names an image to run
+  (Compose pulls it if it is not already available locally).
+- `ports` maps a port on your computer to a port in the container, in
+  `HOST_PORT:CONTAINER_PORT` order.
+- `environment` passes configuration values into a container. `${NAME}` values are read from
+  the `.env` file beside the Compose file.
+- `volumes` gives MongoDB persistent storage, so its data survives container replacement.
+- `networks` lets the services communicate; inside this network, the app uses the service name
+  `mongodb` as its database host, not `localhost`.
+
+`depends_on` sets the startup order, but it does not wait until MongoDB is ready to accept
+connections. That is why the troubleshooting section includes checking logs and restarting
+the app if it starts too early.
 
 ## ✅ Verify it works
 

@@ -14,6 +14,7 @@
 .format-card__tag--purple { color: var(--purple); }
 .format-card__tag--amber { color: var(--amber); }
 .format-card__tag--green { color: var(--green); }
+.format-card__tag--teal { color: var(--teal); }
 .format-card__name { font-size: 0.875rem; font-weight: 500; }
 .format-card__desc { margin-top: 0.125rem; font-size: 0.75rem; color: var(--muted); }
 
@@ -54,5 +55,5 @@
   .start__tip { text-align: left; margin-left: 0.5rem; }
 }
 @media (min-width: 1024px) {
-  .format-grid { grid-template-columns: repeat(4, 1fr); }
+  .format-grid { grid-template-columns: repeat(5, 1fr); }
 }
