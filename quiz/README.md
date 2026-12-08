@@ -13,6 +13,10 @@ works unchanged on **GitHub Pages** (Settings → Pages → `main` branch, `/` r
 An internet connection is only needed for the two Google Fonts; without it the page falls back
 to system fonts.
 
+On the start screen, select the difficulty levels and lab topics to include. During an active
+quiz, use the top-left icon to return home; you'll be asked to confirm before your progress is
+discarded.
+
 ## Structure
 
 ```text
