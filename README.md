@@ -140,6 +140,46 @@ An interactive quiz on the twelve sessions: true/false, multiple choice,
 matching, and typing real commands. Plain HTML, CSS and JavaScript: **no
 build step, no npm install.** See [`quiz/README.md`](quiz/README.md).
 
+## Remove everything
+
+Each session's **Cleanup** removes what that session started, but keeps
+the images it pulled, because the next session uses them again. When you
+finish the series, or need the disk space back, this removes everything
+the sessions created. Any session pulls or builds what it needs again.
+
+```bash
+# containers, volumes and networks (all named docker-lab...)
+docker ps -aq --filter name=docker-lab | xargs docker rm -f
+docker volume ls -q --filter name=docker-lab | xargs docker volume rm
+docker network ls -q --filter name=docker-lab | xargs docker network rm
+docker buildx rm docker-lab-builder
+docker volume prune -f            # unused unnamed volumes: MongoDB leaves one per removed container
+
+# images the sessions built
+docker image ls --format '{{.Repository}}:{{.Tag}}' | grep docker-lab-app | xargs docker image rm
+
+# images the sessions pulled
+docker image rm alpine:3.25 mongo:8.0 mongo-express:1.0.2 nginx:1.30-alpine registry:3.1.4 \
+  node:22-alpine node:22-slim node:22 gcr.io/distroless/nodejs22-debian12:nonroot \
+  aquasec/trivy:0.77.0 moby/buildkit:buildx-stable-1
+
+# build cache
+docker builder prune -af
+```
+
+Notes:
+
+- An error such as `No such image` or `requires at least 1 argument` only
+  means that thing is already gone.
+- `node:22-alpine`, `mongo:8.0`, `alpine:3.25` and `registry:3.1.4` are
+  also used by my other lab repos: leave them if you go on with one.
+- `docker volume prune` and `docker builder prune` act on the whole
+  machine, not only on these labs: volumes still used by a container are
+  kept, but all build cache goes.
+
+Check: `docker ps -a`, `docker volume ls` and `docker image ls` show
+nothing named `docker-lab`.
+
 ## License
 
 [MIT](LICENSE)
