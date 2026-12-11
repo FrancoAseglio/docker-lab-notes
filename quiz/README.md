@@ -1,6 +1,6 @@
 # 🧠 Docker Lab Quiz
 
-An interactive quiz for the labs in this repo: true/false, multiple choice, matching, CLI commands,
+An interactive quiz on the twelve sessions of this repo: true/false, multiple choice, matching, CLI commands,
 and full Dockerfile/Compose authoring. Plain HTML, CSS and JavaScript. **No build step, no npm install.**
 
 ## Run it
@@ -64,12 +64,19 @@ quiz/
     │   ├── shared.js
     │   └── format.js
     └── questions/             # ← question data as classic JavaScript
-        ├── 00-concepts.js
-        ├── 01-lab1-commands.js
-        ├── 02-dockerfile.js
-        ├── 03-lab2-registry.js
-        ├── 04-lab3-compose.js
-        ├── 05-lab4-security.js
+        ├── 00-fundamentals.js
+        ├── 01-images-containers.js
+        ├── 02-networks-volumes.js
+        ├── 03-dockerfile.js
+        ├── 04-multi-stage-builds.js
+        ├── 05-registries.js
+        ├── 06-compose.js
+        ├── 07-compose-healthchecks.js
+        ├── 08-debugging.js
+        ├── 09-resource-limits.js
+        ├── 10-security-hardening.js
+        ├── 11-image-scanning.js
+        ├── 12-buildx-multiarch.js
         └── _template.js       # copy this to start a new module
 ```
 
@@ -79,10 +86,10 @@ quiz/
 Ids are assigned automatically. See [`js/questions/_template.js`](js/questions/_template.js)
 for all five types.
 
-**A new module (e.g. Lab 5):**
+**A new module (e.g. a Session 13):**
 
-1. Copy `js/questions/_template.js` to `js/questions/06-lab5-something.js` and fill it in.
-2. Add a `<script src="js/questions/06-lab5-something.js"></script>` to `index.html` after the
+1. Copy `js/questions/_template.js` to `js/questions/13-something.js` and fill it in.
+2. Add a `<script src="js/questions/13-something.js"></script>` to `index.html` after the
    existing question scripts and before `js/main.js`.
 
 The module shows up on the start screen as a selectable topic.
@@ -125,15 +132,15 @@ in the browser console; fix it there before refreshing the page.
 Use `fundamentals` for transferable Docker knowledge, `artifact-application` for interpreting or
 applying a Dockerfile/Compose/other configuration artifact, and `repo-recall` for this repository's
 specific names, settings, or procedures. Results show separate scores for each area, as well as the
-existing breakdown by lab topic. Full-artifact questions also show per-exercise rubric progress;
+existing breakdown by session. Full-artifact questions also show per-exercise rubric progress;
 all checks must pass for the question to count as correct. These checks are pattern-based, not a
 Docker/YAML parser, so the model solution is provided for comparing valid alternative syntax.
 
 ## Writing good questions for this repo
 
-- Anchor questions to something actually in a lab (a flag in `cmd.md`, a line in a Dockerfile, a
-  step in a README's *If something goes wrong*) and set `source` to that file.
-- Prefer the lab's real names (`docker-lab-app`, `mongo-data`, `docker-lab-network`).
+- Anchor questions to something actually in a session (a command in a README step, a line in a
+  Dockerfile or `compose.yaml`, a row of a *Troubleshooting* table) and set `source` to that file.
+- Prefer the labs' real names (`docker-lab-app`, `docker-lab-network`, `docker-lab_mongo-data`).
 - For `command` questions, list reasonable equivalent spellings (`-a` / `--all`).
 - Explain *why* in `explanation`; that text is the main learning value.
 

@@ -1,0 +1,36 @@
+# Session 6: Sessions 2 and 3 in one file.
+#   docker compose up -d --build
+# Every value in ${...} comes from .env next to this file.
+name: docker-lab                      # the project: prefix of every container, network and volume
+
+services:
+  app:
+    build: ../app                     # build the image from the app's own Dockerfile...
+    image: docker-lab-app:compose     # ...and tag it with this name
+    ports:
+      - "${APP_PORT}:3000"            # host:container
+    environment:
+      MONGO_HOST: mongodb             # the service name below is its DNS name
+      MONGO_PORT: 27017
+      MONGO_DB: ${MONGO_DB}
+    depends_on:
+      - mongodb                       # start order only: see Session 7
+
+  mongodb:
+    image: mongo:8.0
+    volumes:
+      - mongo-data:/data/db           # a named volume, created by Compose
+
+  mongo-express:
+    image: mongo-express:1.0.2
+    ports:
+      - "${MONGO_EXPRESS_PORT}:8081"
+    environment:
+      ME_CONFIG_MONGODB_URL: mongodb://mongodb:27017
+      ME_CONFIG_BASICAUTH_USERNAME: admin
+      ME_CONFIG_BASICAUTH_PASSWORD: ${MONGO_EXPRESS_PASSWORD}
+    depends_on:
+      - mongodb
+
+volumes:
+  mongo-data:                         # real name: docker-lab_mongo-data

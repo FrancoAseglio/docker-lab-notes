@@ -1,0 +1,10 @@
+# Session 4: the Session 3 image on the full Debian-based node image.
+#   docker build -f Dockerfile.full -t docker-lab-app:full ../app
+FROM node:22
+WORKDIR /usr/src/app
+COPY package.json package-lock.json ./
+RUN npm ci --omit=dev
+COPY . .
+EXPOSE 3000
+ENTRYPOINT ["node"]
+CMD ["server.js"]

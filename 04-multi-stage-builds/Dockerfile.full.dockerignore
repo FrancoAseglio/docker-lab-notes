@@ -1,0 +1,10 @@
+# Files of the build context (../app) that never go into the image.
+# BuildKit reads <Dockerfile name>.dockerignore next to the Dockerfile
+# before the context's own .dockerignore.
+node_modules
+npm-debug.log
+.env
+.git
+*.md
+Dockerfile*
+.dockerignore

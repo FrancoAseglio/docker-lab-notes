@@ -1,83 +1,144 @@
 # 🐳 Docker Lab Notes
 
-Hands-on Docker labs, built step by step. Each lab runs the **same small app**
-(Node.js/Express + MongoDB + Mongo Express) in a different way, so you can see
-what changes when you move from raw commands to Compose to a hardened setup.
+Hands-on Docker labs that run **entirely on your laptop**. Twelve sessions
+take one small app (Node.js/Express + MongoDB) from a single `docker run`
+to a hardened, scanned, multi-platform image: images and containers,
+networks and volumes, Dockerfiles, multi-stage builds, registries, Compose,
+healthchecks, debugging, resource limits, security hardening, vulnerability
+scanning and buildx.
+
+Every step shows the command, the output to expect, and why it behaves that
+way. Every output was checked on a real machine.
 
 Notes from my own learning path. Not perfect, but hopefully useful. Issues and PRs welcome!
 
 ## The labs
 
-| # | Lab | What you learn | How you run it |
-|---|-----|----------------|----------------|
-| 1 | [`1-commands-lab`](1-commands-lab/) | Networks, volumes, `docker build`, `docker run` | Commands in [`cmd.md`](1-commands-lab/cmd.md) |
-| 2 | [`2-container-registry-lab`](2-container-registry-lab/) | Tagging and pushing images to Docker Hub | `make` targets |
-| 3 | [`3-compose-lab`](3-compose-lab/) | Multi-container setup with Docker Compose and `.env` | `docker compose up -d` |
-| 4 | [`4-sec-lab`](4-sec-lab/) | Non-root user, MongoDB auth, least-privilege DB user | `docker compose up -d` |
+| # | Lab | What you learn |
+|---|-----|----------------|
+| 1 | [`01-images-containers`](01-images-containers/) | Images vs. containers, tags and digests, ports, `exec`, `logs`, `diff`, the container lifecycle, PID 1 |
+| 2 | [`02-networks-volumes`](02-networks-volumes/) | Why the default bridge has no DNS, user-defined networks, named and anonymous volumes, bind mounts, a backup with `mongodump` |
+| 3 | [`03-dockerfile`](03-dockerfile/) | Instructions, layers and the build cache, `.dockerignore`, `ENTRYPOINT` vs. `CMD`, environment variables |
+| 4 | [`04-multi-stage-builds`](04-multi-stage-builds/) | Comparing base images (full, slim, alpine, distroless), multi-stage builds, `--target`, images without a shell |
+| 5 | [`05-registries`](05-registries/) | A local registry, tags that move, pulling by digest, a `Makefile` for build, push and run, Docker Hub |
+| 6 | [`06-compose`](06-compose/) | Services, the project's network and volumes, `.env`, `up` / `down` / `logs` / `exec`, what `up` recreates |
+| 7 | [`07-compose-healthchecks`](07-compose-healthchecks/) | Healthchecks, `depends_on` with `service_healthy`, restart policies, profiles, override files for dev and prod |
+| 8 | [`08-debugging`](08-debugging/) | Exit codes, logs, signals and PID 1 (`init`), debugging a container without a shell, `stats`, `events`, `system df` |
+| 9 | [`09-resource-limits`](09-resource-limits/) | Memory limits and the OOM killer, CPU and process limits, the cgroup files behind them, limits in Compose |
+| 10 | [`10-security-hardening`](10-security-hardening/) | Non-root users, a read-only filesystem, dropped capabilities, Compose secrets, MongoDB with authentication and a least-privilege user |
+| 11 | [`11-image-scanning`](11-image-scanning/) | Trivy: image and lock-file scans, whose vulnerabilities they are, a CI gate, an SBOM, Dockerfile misconfigurations |
+| 12 | [`12-buildx-multiarch`](12-buildx-multiarch/) | buildx builders, one tag for `amd64` and `arm64`, image indexes, emulation, cache mounts |
 
-Suggested order: 1 → 2 → 3 → 4. Lab 2's Docker Hub push is optional;
-you can build and run locally without an account.
-Each lab folder has its own README, with steps to **verify it works**
-and an **if something goes wrong** section.
+Suggested order: follow the numbers. Each session starts where the
+previous one ended (its README says what it expects running), and has a
+**Bootstrap** section to start there from scratch.
+
+Sessions 1 to 5 use plain `docker` commands; Sessions 6 to 10 grow one
+Compose project, `docker-lab`, one file at a time; Sessions 11 and 12 work
+on the images.
+
+Test yourself afterwards with the [interactive quiz](quiz/): open
+`quiz/index.html` in a browser.
+
+## The app
+
+Every session uses the same app, in [`app/`](app/): a small Express API
+that stores items in MongoDB, with a web page, Swagger docs on `/api-docs`
+and a health endpoint on `/healthz`. You do not need to know Node.js or
+MongoDB: the app is there so you can focus on Docker.
+
+```text
+   your browser / curl
+         │ :3000
+   ┌─────▼─────┐         ┌──────────┐         ┌───────────────┐
+   │    app    ├────────►│ MongoDB  │◄────────┤ Mongo Express │ :8081
+   └───────────┘  27017  └────┬─────┘         └───────────────┘
+                              │
+                        volume: the data
+```
+
+The Dockerfile in `app/` is the finished one. Sessions 3, 4, 11 and 12
+keep their own Dockerfiles next to their README, and build the same
+`app/` folder with `-f`.
+
+## Ports
+
+| Port | Service | Sessions |
+|---|---|---|
+| 8088 | nginx | 1 |
+| 3000 | The app (`/`, `/items`, `/healthz`, `/api-docs`) | 3, 4, 6 to 11 |
+| 8081 | Mongo Express (user `admin`) | 2, 3, 6 to 9 |
+| 3001 | The distroless app | 4 |
+| 3002 | The app pulled from the registry | 5 |
+| 5001 | The local registry | 5, 12 |
+
+The registry uses **5001**, not 5000: on macOS, port 5000 belongs to
+AirPlay Receiver.
 
 ## Prerequisites
 
-- [Docker](https://docs.docker.com/get-docker/) (with the Compose plugin)
-- A terminal and basic command-line comfort (running commands in a folder and reading their output)
-- `make` (lab 2 only; on Windows use WSL or Git Bash)
-- A Docker Hub account (lab 2 only, if you want to push)
+- [Docker Desktop](https://docs.docker.com/desktop/) (or Docker Engine) with
+  Compose **2.24 or later** (Session 7 uses `!override`) and buildx
+- `curl` and [`jq`](https://jqlang.org/) (`brew install jq`)
+- `make` (Session 5; on Windows use WSL or Git Bash)
+- `openssl` (Session 10, to generate passwords)
+- A Docker Hub account: only for an optional step of Session 5
 
 Quick check:
 
 ```bash
-docker --version
-docker compose version
+docker version --format '{{.Server.Version}}'
+docker compose version     # v2.24 or later
+docker buildx version
+jq --version
 ```
 
-## How to work through the labs
+Every image is pinned to a version (`node:22-alpine`, `mongo:8.0`,
+`mongo-express:1.0.2`, `registry:3.1.4`, `aquasec/trivy:0.77.0`), so the
+outputs in the READMEs stay true. Sizes and vulnerability counts still
+drift as base images are rebuilt: the pattern is what matters.
 
-You do not need to know Node.js or MongoDB: the app is provided so you can focus on Docker.
-Start with Lab 1, run one section at a time, and check the verification steps before cleaning up.
-As you go, notice which resources belong to Docker (images, containers, networks, and volumes)
-and which ports let your computer reach a container. The [quiz](quiz/) is there to review those
-ideas after trying the labs.
+## Before you start
 
-## Things to know before you start
+- **Run each session from its own directory.** The READMEs use relative
+  paths (`../app`) from there.
+- **Names start with `docker-lab`.** Containers, networks, volumes and
+  images of these labs are easy to find (`docker ps -a --filter name=docker-lab`)
+  and to remove. Session 12's Cleanup removes all of them.
+- **Passwords are lab passwords.** The `.env` files of Sessions 6 to 9 hold
+  demo values and are committed on purpose. Session 10 generates real
+  random ones into `10-security-hardening/secrets/`, which git ignores.
+- **Windows:** the commands use bash line breaks (`\`): use WSL or Git Bash.
+- **Nothing works at all?** Make sure Docker Desktop (or the Docker service)
+  is running: `docker info`.
 
-- **Run one lab at a time.** All labs use the same ports (`3000`, `8081`, `27017`)
-  and the same container names. Clean up a lab before starting the next one.
-- **Lab 2 pushes to Docker Hub.** In the [`Makefile`](2-container-registry-lab/Makefile),
-  change `DOCKER_USER` to your own username and run `docker login` first. The push is optional;
-  `make docker-build docker-run` stays local.
-- **Lab 4: change all demo passwords.** Edit the `change-me-*` values and the Mongo Express
-  `ME_CONFIG_BASICAUTH_PASSWORD` value in [`4-sec-lab/.env`](4-sec-lab/.env) before running.
-- The lab `.env` files are tracked demo files. If you replace demo values for local practice,
-  do not commit any real or personal credentials.
-- **Credentials here are for local learning only.** Don't reuse them anywhere real.
-- Every lab contains its own copy of the `app/` folder, so each one works on its own.
-- **Windows:** labs 3 and 4 (Compose) work as they are. The commands in lab 1 use bash
-  line breaks (`\`), so use Git Bash or WSL, or put each command on one line.
-- **Nothing works at all?** Make sure Docker Desktop (or the Docker service) is running.
-
-## Repo structure
+## Repository structure
 
 ```text
 .
-├── 1-commands-lab/             # Plain docker commands (see cmd.md)
-├── 2-container-registry-lab/   # Makefile + Docker Hub workflow
-├── 3-compose-lab/              # docker-compose.yaml + .env
-├── 4-sec-lab/                  # Compose + security hardening
-├── quiz/                       # Repo based interactive quiz
+├── 01-images-containers/
+├── 02-networks-volumes/
+├── 03-dockerfile/            # Dockerfile, Dockerfile.naive and their .dockerignore files
+├── 04-multi-stage-builds/    # Dockerfile.full, Dockerfile.slim, the distroless Dockerfile
+├── 05-registries/            # Makefile
+├── 06-compose/               # compose.yaml, .env
+├── 07-compose-healthchecks/  # plus compose.override.yaml and compose.prod.yaml
+├── 08-debugging/
+├── 09-resource-limits/
+├── 10-security-hardening/    # plus make-secrets.sh and mongo-init.js
+├── 11-image-scanning/        # trivy wrapper, a slimmed Dockerfile
+├── 12-buildx-multiarch/      # Dockerfile with a cache mount
+├── app/                      # the Node.js + MongoDB app, and its Dockerfile
+├── quiz/                     # interactive quiz on all twelve sessions
 ├── LICENSE
 └── README.md
 ```
 
-Inside each lab, `app/` holds the Node.js source and the `Dockerfile`.
+## The quiz
 
-## The Quiz application
-An interactive quiz for the labs in this repo: true/false, multiple choice, matching, and typing
-real commands. Plain HTML, CSS and JavaScript. **No build step, no npm install.**
-For more info check [`quiz`](quiz/README.md)
+An interactive quiz on the twelve sessions: true/false, multiple choice,
+matching, and typing real commands. Plain HTML, CSS and JavaScript: **no
+build step, no npm install.** See [`quiz/README.md`](quiz/README.md).
 
 ## License
 

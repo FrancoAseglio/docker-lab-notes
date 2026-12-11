@@ -6,7 +6,7 @@
   const { ASSESSMENT_AREAS } = Quiz;
   const { evaluateArtifact } = Quiz;
   const RANKS = [
-    { min: 85, cls: 'green',  label: '★ RANK: DOCKER ARCHITECT',  text: 'Outstanding command of the labs: commands, Dockerfiles, registries, Compose, and security hardening!' },
+    { min: 85, cls: 'green',  label: '★ RANK: DOCKER ARCHITECT',  text: 'Outstanding command of the labs: from docker run to hardened, scanned, multi-platform images!' },
     { min: 60, cls: 'docker', label: '◆ RANK: CONTAINER ENGINEER', text: 'Solid practical foundation! Review the missed lab notes below to sharpen your CLI and networking muscle memory.' },
     { min: 0,  cls: 'amber',  label: '▲ RANK: LAB APPRENTICE',    text: 'Great warm-up! Read through the explanations below and hit "Retry Missed Only" to lock in the concepts.' }
   ];

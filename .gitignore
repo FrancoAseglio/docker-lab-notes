@@ -2,6 +2,16 @@
 node_modules/
 npm-debug.log*
 
+# Created while working through the labs
+02-networks-volumes/backup/
+10-security-hardening/secrets/
+11-image-scanning/sbom.cdx.json
+app/public/build-note.txt
+app/public/hello.txt
+app/NOTES.md
+app/.env
+*.bak
+
 # OS / editor
 .DS_Store
 .vscode/

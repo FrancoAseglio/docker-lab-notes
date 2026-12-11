@@ -1,0 +1,7 @@
+# Session 7: loaded AUTOMATICALLY on top of compose.yaml by "docker compose up".
+# Development settings: the app's static files come straight from ../app/public,
+# so a change to them shows up without rebuilding the image.
+services:
+  app:
+    volumes:
+      - ../app/public:/usr/src/app/public:ro

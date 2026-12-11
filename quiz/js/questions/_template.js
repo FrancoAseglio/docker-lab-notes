@@ -10,7 +10,7 @@ window.Quiz.questionData.push({
       "difficulty": "Easy",
       "category": "Topic name",
       "assessmentArea": "fundamentals",
-      "source": "1-commands-lab/cmd.md",
+      "source": "01-images-containers/README.md",
       "prompt": "A statement that is either true or false.",
       "correct": true,
       "explanation": "Why. Shown after answering and in the review list."

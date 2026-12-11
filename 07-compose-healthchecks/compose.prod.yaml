@@ -1,0 +1,9 @@
+# Session 7: "production" settings, used INSTEAD of compose.override.yaml:
+#   docker compose -f compose.yaml -f compose.prod.yaml up -d
+services:
+  app:
+    ports: !override
+      - "127.0.0.1:${APP_PORT}:3000"   # only reachable from this machine (a proxy would sit in front)
+    restart: always
+  mongodb:
+    restart: always

@@ -1,0 +1,12 @@
+#!/usr/bin/env sh
+# Session 11: run Trivy from its image, as if it were installed.
+#   ./trivy image docker-lab-app:compose
+# The Docker socket lets it read local images; the volume keeps its
+# vulnerability database between runs; the repository is mounted so that
+# paths like ../app work as they do on your machine.
+cd "$(dirname "$0")"
+exec docker run --rm \
+  -v /var/run/docker.sock:/var/run/docker.sock \
+  -v docker-lab-trivy-cache:/root/.cache \
+  -v "$PWD/..":/repo -w /repo/11-image-scanning \
+  aquasec/trivy:0.77.0 "$@"
