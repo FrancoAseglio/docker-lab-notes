@@ -1,7 +1,7 @@
 window.Quiz.questionData.push({
   "id": "lab1-commands",
   "title": "Lab 1 \u00b7 Docker commands",
-  "short": "Lab 1",
+  "short": "Docker commands",
   "description": "Networks, volumes, docker run flags, build, exec.",
   "questions": [
     {

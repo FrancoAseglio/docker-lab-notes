@@ -1,7 +1,7 @@
 window.Quiz.questionData.push({
   "id": "lab2-registry",
   "title": "Lab 2 \u00b7 Container registry",
-  "short": "Lab 2",
+  "short": "Registry",
   "description": "Tagging, pushing to Docker Hub, Makefile targets.",
   "questions": [
     {

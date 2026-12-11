@@ -1,7 +1,7 @@
 window.Quiz.questionData.push({
   "id": "lab3-compose",
   "title": "Lab 3 \u00b7 Docker Compose",
-  "short": "Lab 3",
+  "short": "Compose",
   "description": "compose.yaml, .env, depends_on, down --volumes.",
   "questions": [
     {

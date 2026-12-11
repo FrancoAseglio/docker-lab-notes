@@ -1,7 +1,7 @@
 window.Quiz.questionData.push({
   "id": "lab4-security",
   "title": "Lab 4 \u00b7 Security",
-  "short": "Lab 4",
+  "short": "Security",
   "description": "Non-root user, MongoDB auth, least privilege.",
   "questions": [
     {
