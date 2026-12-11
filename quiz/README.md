@@ -89,6 +89,10 @@ The module shows up on the start screen as a selectable topic.
 
 ## Study mode
 
+Every run shows the questions in a new random order, and shuffles the
+multiple-choice answers and the matching pairs, so you learn the content
+rather than the positions.
+
 Choose **Browse Question Index** from the start screen to search all loaded questions and filter
 by module or knowledge type. Answers and explanations are collapsed until opened. Full-artifact
 entries also show their rubric and model solution. The index reads the same bundled question data
